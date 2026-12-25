@@ -9,7 +9,13 @@ export type Block =
   | { type: "h2"; text: string }
   | { type: "quote"; text: string; cite?: string }
   | { type: "ul"; items: string[] }
-  | { type: "ol"; items: string[] };
+  | { type: "ol"; items: string[] }
+  /**
+   * A figure drawn in code rather than an image, so it follows the theme. The
+   * stages and their labels are at the top of components/LifecycleDiagram.tsx.
+   * `alt` describes it for a reader who can't see it; `caption` sits under it.
+   */
+  | { type: "diagram"; name: "lifecycle"; alt: string; caption: string };
 
 export type Post = {
   slug: string;

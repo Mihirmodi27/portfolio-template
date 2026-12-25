@@ -1,4 +1,5 @@
 import { renderInline } from "./markdown";
+import { LifecycleDiagram } from "../components/LifecycleDiagram";
 import type { Block } from "../content/writing";
 
 /**
@@ -52,6 +53,13 @@ export function Prose({ blocks }: { blocks: Block[] }) {
                   <li key={j}>{renderInline(it)}</li>
                 ))}
               </ol>
+            );
+          case "diagram":
+            return (
+              <figure key={i} className="reveal my-9">
+                <LifecycleDiagram alt={b.alt} />
+                <figcaption className="mt-4 text-[13px] leading-[1.65] text-faint">{renderInline(b.caption)}</figcaption>
+              </figure>
             );
           default:
             return null;
